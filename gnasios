@@ -1,0 +1,32 @@
+ANS = ["a", "d", "b", "b", "a"]
+KOD = []
+SB = []
+N = 3
+
+
+for i in range(N):
+    kod = input("Κωδικός: ")
+    KOD.append(kod)
+    s = 0
+    for j in range(5):
+        ap = input("Απάντηση: ")
+        if ap == ANS[j]:
+            s = s + 5
+    SB.append(s)
+
+
+for i in range(N):
+    if SB[i] > 5:
+        print(KOD[i])
+
+for i in range(1, N):
+    for j in range(N-1, i-1, -1):
+        if SB[j] > SB[j-1]:
+            SB[j], SB[j-1] = SB[j-1], SB[j]
+            KOD[j], KOD[j-1] = KOD[j-1], KOD[j]
+
+
+f = open("lang.txt", "w")
+for i in range(N):
+    f.write(KOD[i] + " " + str(SB[i]) + "\n")
+f.close()
